@@ -8,6 +8,8 @@ export const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: COLORS.background,
+    flexDirection: 'column',
+    justifyContent: 'space-between',
   },
   brandSection: {
     alignItems: "center",
@@ -90,5 +92,11 @@ export const styles = StyleSheet.create({
     fontSize: 12,
     color: COLORS.grey,
     maxWidth: 280,
+    marginTop: 20,
+  },
+  orText: {
+    fontSize: 16,
+    color: COLORS.grey,
+    marginVertical: 10,
   },
 });

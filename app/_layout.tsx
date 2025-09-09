@@ -4,30 +4,19 @@ import { Tabs } from 'expo-router';
 import { Text, View } from 'react-native';
 import { Ionicons } from "@expo/vector-icons";
 import { COLORS } from '../Constants/theme';
-import {  ClerkLoaded, ClerkProvider } from '@clerk/clerk-expo'
-import { tokenCache } from "@/cache";
-
-const publishabKey=process.env.EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY!;
-
-if(!publishabKey){
-  throw new Error(
-  "Missing Publishable Key. Please set EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY in your .env"
-  );
-}
+import ClerkAndConvexProvider from '../providers/ClerkAndConvexProvider';
 
 export default function RootLayout() {
-  return (
-  <ClerkProvider  tokenCache={tokenCache} publishableKey={publishabKey}>
-  <ClerkLoaded>
-  <SafeAreaProvider>
-  <SafeAreaView style={{ flex: 1, backgroundColor: "#000" }}>
-  <Stack screenOptions={{ headerShown: false }} />
-  </SafeAreaView>
-  </SafeAreaProvider>
-  </ClerkLoaded>
-  </ClerkProvider>
+  return( 
+    <ClerkAndConvexProvider>
+      <SafeAreaProvider>
+        <SafeAreaView style={{flex:1,backgroundColor:"black"}}>
+             <Stack screenOptions={{headerShown:false}}/>
+        </SafeAreaView>
+      </SafeAreaProvider>
+    </ClerkAndConvexProvider>
   );
-  }
+}
 
 export function TabLayout() {
   return (
